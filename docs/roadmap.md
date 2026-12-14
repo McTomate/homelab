@@ -10,7 +10,7 @@ Der Umzug läuft über Backup und Restore und dient damit gleichzeitig als Nachw
 
 ## 2. Lokale KI
 
-Das [Windows-AD-Lab](projekte/windows-ad.md) wird nicht weiter ausgebaut. Es soll perspektivisch zurückgebaut werden, seine Ressourcen sind dann für lokale KI vorgesehen.
+Lokale KI-Modelle auf dem Proxmox-Host betreiben.
 
 ## 3. Ansible-Automatisierung
 

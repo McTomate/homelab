@@ -1,6 +1,6 @@
 # Windows-AD-Lab
 
-**Status:** Grundkonfiguration abgeschlossen und getestet (04.11.2026). Das Lab wird nicht weiter ausgebaut, siehe [Roadmap](../roadmap.md#2-lokale-ki).
+**Status:** Grundkonfiguration abgeschlossen und getestet (04.11.2026)
 
 Isolierte Windows-Unternehmensumgebung mit eigener AD-Domäne zum Üben von Windows Server, Active Directory, DNS, Gruppenrichtlinien, Dateidiensten und IT-Sicherheit.
 
