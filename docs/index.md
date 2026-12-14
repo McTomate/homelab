@@ -2,7 +2,7 @@
 
 Virtualisierte, segmentierte Testumgebung nach dem Vorbild einer kleinen bis mittelständischen Unternehmens-IT. Sie dient dazu, Netzwerk- und Firewall-Konzepte, Linux- und Windows-Server sowie Automatisierung praktisch umzusetzen. Wo möglich, kommen kostenlose Lösungen und Community-Editionen zum Einsatz.
 
-**Stand:** 04.11.2026
+**Stand:** 14.12.2026
 
 ## Highlights
 
@@ -11,13 +11,14 @@ Virtualisierte, segmentierte Testumgebung nach dem Vorbild einer kleinen bis mit
 - **WireGuard-VPN mit minimalen Rechten:** nur ausgewählte Dienste, keine Admin-Oberflächen
 - **Monitoring:** Uptime Kuma meldet Ausfälle über Home Assistant aufs Smartphone
 - **Active-Directory-Lab:** Domäne mit Dateiserver, AGDLP-Berechtigungen, Gruppenrichtlinien und Windows LAPS in einem isolierten VLAN
+- **Firewall-Hardening:** 2FA und SSH-Schlüssel für Admin-Zugänge, Suricata IDS, IP-Reputationslisten und eigene Alarmierung auf der Firewall
 
 ## Netzwerkplan
 
 ```mermaid
 flowchart TB
     internet((Internet)) --- speedport[Speedport]
-    speedport --- fw[OPNsense fw01<br>Routing · Firewall · DHCP]
+    speedport --- fw[OPNsense fw01<br>Routing · Firewall · DHCP · IDS]
     vpn([WireGuard-Clients<br>10.10.90.0/24]) -. VPN .-> fw
     fw ===|Trunk| sw[Managed Switch sw01]
     sw ---|VLAN 10| desk[Admin-Desktop]
@@ -51,8 +52,9 @@ flowchart TB
 | Firewall, Routing, DHCP, VPN | OPNsense mit dnsmasq und WireGuard |
 | Netzwerk | UGREEN Managed Switch, TP-Link Access Point |
 | DNS | AdGuard Home, Windows Server DNS |
+| Security | Suricata IDS, IP-Reputationslisten, TOTP, SSH mit Ed25519-Schlüsseln |
 | Windows | Windows Server 2022, Windows 11, Active Directory, Gruppenrichtlinien, Windows LAPS |
-| Monitoring | Uptime Kuma |
+| Monitoring | Uptime Kuma, Monit, dpinger |
 | Smart Home | Home Assistant, Matter |
 | Passwortverwaltung | Vaultwarden |
 | Automatisierung | Ansible (im Aufbau) |
@@ -64,4 +66,5 @@ flowchart TB
 | Netzwerk und Virtualisierung | ✅ funktionsfähig |
 | Smart Home | ✅ abgeschlossen am 01.11.2026 |
 | Windows-AD-Lab | ✅ Grundkonfiguration abgeschlossen am 04.11.2026 |
-| Ansible, Storage, Backup | 📋 geplant |
+| Netzwerk- und Firewall-Hardening | ✅ Grundhärtung abgeschlossen am 14.12.2026 |
+| Ansible, Storage, Backup, lokale KI | 📋 geplant |

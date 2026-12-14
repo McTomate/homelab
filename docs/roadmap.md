@@ -8,9 +8,9 @@ Der Umzug läuft über Backup und Restore und dient damit gleichzeitig als Nachw
 - [ ] Auf der neuen Hardware wiederherstellen und Funktion prüfen
 - [ ] Ablauf, Dauer und Probleme dokumentieren
 
-## 2. Windows-AD-Lab erweitern
+## 2. Lokale KI
 
-Die Grundkonfiguration ist abgeschlossen. Siehe [Nächste Schritte im Windows-AD-Lab](projekte/windows-ad.md#nachste-schritte).
+Das [Windows-AD-Lab](projekte/windows-ad.md) wird nicht weiter ausgebaut. Es soll perspektivisch zurückgebaut werden, seine Ressourcen sind dann für lokale KI vorgesehen.
 
 ## 3. Ansible-Automatisierung
 
@@ -31,10 +31,12 @@ Ziel ist eine 3-2-1-Strategie. Snapshots ersetzen keine Backups.
 
 ## 5. Netzwerk und Security
 
-- [ ] Konfigurationen von OPNsense, Switch und Access Point exportieren und sichern
+Die Grundhärtung mit Suricata IDS ist umgesetzt. Offene Punkte stehen unter [Nächste Schritte im Hardening-Projekt](projekte/hardening.md#nachste-schritte).
+
+- [ ] Konfigurationen von OPNsense, Switch und Access Point verschlüsselt sichern und Wiederherstellung testen
 - [ ] DHCP-Bereiche, Reservierungen und Switch-VLANs vollständig dokumentieren
-- [ ] Ungenutzte Firewallregeln entfernen, Segmentierung erneut testen (u. a. Gästenetz)
-- [ ] Optional: Suricata IDS, Zenarmor, NetFlow
+- [ ] Segmentierung erneut testen (u. a. Gästenetz)
+- [ ] Optional: Zenarmor, NetFlow, CrowdSec, Wazuh
 
 ## 6. Weitere Dienste
 

@@ -31,6 +31,7 @@ nav:
   - Projekte:
       - Smart Home über VLAN-Grenzen: projekte/smart-home.md
       - Windows-AD-Lab: projekte/windows-ad.md
+      - Netzwerk- und Firewall-Hardening: projekte/hardening.md
   - Roadmap: roadmap.md
 
 # Zusätzliche Markdown-Funktionen (Hinweisboxen, Code-Hervorhebung, Checklisten)

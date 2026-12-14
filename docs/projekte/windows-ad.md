@@ -1,6 +1,6 @@
 # Windows-AD-Lab
 
-**Status:** Grundkonfiguration abgeschlossen und getestet (04.11.2026)
+**Status:** Grundkonfiguration abgeschlossen und getestet (04.11.2026). Das Lab wird nicht weiter ausgebaut, siehe [Roadmap](../roadmap.md#2-lokale-ki).
 
 Isolierte Windows-Unternehmensumgebung mit eigener AD-Domäne zum Üben von Windows Server, Active Directory, DNS, Gruppenrichtlinien, Dateidiensten und IT-Sicherheit.
 
@@ -57,11 +57,3 @@ Computer-GPOs sind mit der OU `Clients` verknüpft, Benutzer-GPOs mit `DomUsers`
 Das Kennwort des lokalen Administratorkontos auf den Clients verwaltet Windows LAPS: 20 Zeichen, Wechsel alle 30 Tage, verschlüsselt in Active Directory gespeichert. Dafür wurde das AD-Schema erweitert, und die Computerobjekte der OU `Clients` haben Schreibrechte erhalten.
 
 **Getestet:** GPO-Verarbeitung, Speicherung in AD, Abruf über die AD-Verwaltung und manuelle Rotation.
-
-## Nächste Schritte
-
-- [ ] Windows Server Backup mit System-State-Sicherung und Restore-Tests
-- [ ] Zweiter Domänencontroller mit AD- und DNS-Replikation
-- [ ] Lokale Administratorgruppen zentral verwalten, weitere GPO-Härtung
-- [ ] AD-Verwaltung per PowerShell
-- [ ] Linux-Server und Ansible einbinden

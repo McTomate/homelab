@@ -26,4 +26,6 @@ VMs und Container bekommen ihr VLAN direkt am virtuellen Netzwerkadapter. Die 4 
 
 Uptime Kuma überwacht die Erreichbarkeit wichtiger Komponenten und Dienste. Statusänderungen gehen über Home Assistant als Push-Benachrichtigung aufs Smartphone. Meldungen bei Ausfall und Wiederherstellung sind getestet.
 
+Zusätzlich überwacht Monit direkt auf der Firewall Ressourcen, Dienste und die WAN-Verbindung und alarmiert per E-Mail, unabhängig von Home Assistant. Details im Projekt [Netzwerk- und Firewall-Hardening](projekte/hardening.md).
+
 [![Uptime-Kuma-Dashboard mit 20 überwachten Diensten](bilder/kuma.png)](bilder/kuma.png)

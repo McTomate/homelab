@@ -42,6 +42,8 @@ Regeln des WLAN-VLANs: gezielte Freigaben oben, danach der RFC1918-Block, zuletz
 
 [![OPNsense-Firewallregeln des WLAN-VLANs](bilder/fw_rules.png)](bilder/fw_rules.png)
 
+Weitere Schutzmaßnahmen wie 2FA, IDS und Reputationslisten beschreibt das Projekt [Netzwerk- und Firewall-Hardening](projekte/hardening.md).
+
 ## DNS und DHCP
 
 ```text
@@ -49,5 +51,6 @@ Client → AdGuard Home (Filterung) → OPNsense/dnsmasq für lokale Namen (home
                                   → Upstream-Resolver für externe Domains
 ```
 
+- Andere DNS-Server sind per Firewall gesperrt, damit die Filterung nicht umgangen wird.
 - DHCP läuft über dnsmasq auf OPNsense. Server und Management-Geräte haben feste Adressen oder Reservierungen.
 - Das LAB-VLAN hat einen eigenen Windows-DNS auf dem Domänencontroller, siehe [Windows-AD-Lab](projekte/windows-ad.md).
