@@ -4,23 +4,24 @@
 
 | | |
 |---|---|
-| Version | Proxmox VE 9.1, Kernel 6.17.2-1-pve |
+| Version | Proxmox VE 9.3 |
 | Hardware | Intel Core i5-6500 (4C/4T), 32 GB RAM |
+| Speicher | NVMe-SSD (LVM-Thin), Medienpool mit 920 GiB, 1-TB-HDD für Backups |
+| Backup | Automatisch mit `vzdump`: Vaultwarden täglich, andere Container wöchentlich, Home Assistant regelmäßig |
 | Netzwerk | VLAN-aware Bridge `vmbr0`, Trunk mit VLAN 10, 20 und 70 |
 | Adresse | `pve.home.arpa` (`10.10.10.10`) |
 
-VMs und Container bekommen ihr VLAN direkt am virtuellen Netzwerkadapter. Die 4 Kerne ohne Hyper-Threading begrenzen, wie viele Windows-VMs gleichzeitig laufen können. Das Lab wird deshalb schrittweise ausgebaut.
+VMs und Container bekommen ihr VLAN direkt am virtuellen Netzwerkadapter. Den Aufbau des Hosts und die Wiederherstellung aller Dienste beschreibt das Projekt [Proxmox-Migration](projekte/proxmox-migration.md).
 
 ## Übersicht
 
 | Dienst | Typ | Adresse | VLAN |
 |---|---|---|---|
-| AdGuard Home | LXC | `10.10.20.31` | 20 |
-| Uptime Kuma | Container | `10.10.20.40` | 20 |
-| OpenSpeedTest | Container | `10.10.20.50` | 20 |
-| Vaultwarden | Container | `10.10.20.70` | 20 |
+| AdGuard Home | LXC 100 | `10.10.20.31` | 20 |
+| Uptime Kuma | LXC 102 | `10.10.20.40` | 20 |
+| OpenSpeedTest | LXC 101 | `10.10.20.50` | 20 |
+| Vaultwarden | LXC 103 | `10.10.20.70` | 20 |
 | Home Assistant | VM 200 (HAOS, 2 vCPU, 4 GiB) | `10.10.20.132` | 20 |
-| [Windows-AD-Lab](projekte/windows-ad.md) | VMs 300–302 (DC, Dateiserver, Client) | `10.10.70.10–11` | 70 |
 
 ## Monitoring
 

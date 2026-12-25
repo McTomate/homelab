@@ -53,4 +53,3 @@ Client → AdGuard Home (Filterung) → OPNsense/dnsmasq für lokale Namen (home
 
 - Andere DNS-Server sind per Firewall gesperrt, damit die Filterung nicht umgangen wird.
 - DHCP läuft über dnsmasq auf OPNsense. Server und Management-Geräte haben feste Adressen oder Reservierungen.
-- Das LAB-VLAN hat einen eigenen Windows-DNS auf dem Domänencontroller, siehe [Windows-AD-Lab](projekte/windows-ad.md).

@@ -1,12 +1,11 @@
 # Roadmap
 
-## 1. Proxmox-Umzug auf neue Hardware
+## 1. Medienserver
 
-Der Umzug läuft über Backup und Restore und dient damit gleichzeitig als Nachweis der Wiederherstellung.
+Die Grundlage steht seit der [Proxmox-Migration](projekte/proxmox-migration.md): ein eigener Medienpool mit 920 GiB.
 
-- [ ] Alle VMs und Container sichern
-- [ ] Auf der neuen Hardware wiederherstellen und Funktion prüfen
-- [ ] Ablauf, Dauer und Probleme dokumentieren
+- [ ] Backup-Strategie für persönliche Mediendateien festlegen
+- [ ] Immich und Jellyfin installieren
 
 ## 2. Lokale KI
 
@@ -25,8 +24,10 @@ Control Node: MacBook Air mit Ubuntu und Ansible Core 2.16.3
 
 Ziel ist eine 3-2-1-Strategie. Snapshots ersetzen keine Backups.
 
-- [ ] Datenträger inventarisieren, SSDs per SMART und Temperaturtest prüfen
-- [ ] Dauerhaftes Backup-Ziel festlegen, automatische Proxmox-Backups einrichten
+Automatische Proxmox-Backups auf eine eigene HDD laufen, die Wiederherstellung ist getestet.
+
+- [ ] Dauerhaftes Backup-Ziel außerhalb des Proxmox-Hosts einrichten
+- [ ] Datenträgergesundheit regelmäßig per SMART prüfen
 - [ ] NAS planen, optional Proxmox Backup Server
 
 ## 5. Netzwerk und Security
@@ -41,4 +42,3 @@ Die Grundhärtung mit Suricata IDS ist umgesetzt. Offene Punkte stehen unter [N�
 ## 6. Weitere Dienste
 
 - [ ] Monitoring erweitern: Proxmox-Ressourcen, SMART, Zertifikate, Backup-Status
-- [ ] Jellyfin-Medienserver nach dem NAS

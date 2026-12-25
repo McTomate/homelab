@@ -2,7 +2,7 @@
 
 Virtualisierte, segmentierte Testumgebung nach dem Vorbild einer kleinen bis mittelständischen Unternehmens-IT. Sie dient dazu, Netzwerk- und Firewall-Konzepte, Linux- und Windows-Server sowie Automatisierung praktisch umzusetzen. Wo möglich, kommen kostenlose Lösungen und Community-Editionen zum Einsatz.
 
-**Stand:** 14.12.2026
+**Stand:** 25.12.2026
 
 ## Highlights
 
@@ -12,6 +12,7 @@ Virtualisierte, segmentierte Testumgebung nach dem Vorbild einer kleinen bis mit
 - **Monitoring:** Uptime Kuma meldet Ausfälle über Home Assistant aufs Smartphone
 - **Active-Directory-Lab:** Domäne mit Dateiserver, AGDLP-Berechtigungen, Gruppenrichtlinien und Windows LAPS in einem isolierten VLAN
 - **Firewall-Hardening:** 2FA und SSH-Schlüssel für Admin-Zugänge, Suricata IDS, IP-Reputationslisten und eigene Alarmierung auf der Firewall
+- **Proxmox-Migration:** Umzug auf neue Hardware mit vollständiger Wiederherstellung aus geprüften Backups und neuem Speicherkonzept
 
 ## Netzwerkplan
 
@@ -30,9 +31,6 @@ flowchart TB
             svc[AdGuard Home<br>Uptime Kuma<br>Vaultwarden<br>OpenSpeedTest]
             ha[Home Assistant]
         end
-        subgraph v70[VLAN 70 · LAB]
-            lab[LAB-DC01<br>LAB-SRV01<br>LAB-W11]
-        end
     end
 
     subgraph ap[Access Point]
@@ -48,7 +46,8 @@ flowchart TB
 
 | Bereich | Technologie |
 |---|---|
-| Virtualisierung | Proxmox VE 9.1 |
+| Virtualisierung | Proxmox VE 9.3 (KVM, LXC) |
+| Storage und Backup | LVM-Thin, mergerfs, vzdump |
 | Firewall, Routing, DHCP, VPN | OPNsense mit dnsmasq und WireGuard |
 | Netzwerk | UGREEN Managed Switch, TP-Link Access Point |
 | DNS | AdGuard Home, Windows Server DNS |
@@ -67,4 +66,5 @@ flowchart TB
 | Smart Home | ✅ abgeschlossen am 01.11.2026 |
 | Windows-AD-Lab | ✅ Grundkonfiguration abgeschlossen am 04.11.2026 |
 | Netzwerk- und Firewall-Hardening | ✅ Grundhärtung abgeschlossen am 14.12.2026 |
-| Ansible, Storage, Backup, lokale KI | 📋 geplant |
+| Proxmox-Migration und Storage | ✅ abgeschlossen am 25.12.2026 |
+| Medienserver, Ansible, lokale KI | 📋 geplant |
