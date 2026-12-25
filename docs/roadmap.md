@@ -18,7 +18,6 @@ Control Node: MacBook Air mit Ubuntu und Ansible Core 2.16.3
 - [ ] Linux-Testsystem mit SSH-Zugriff bereitstellen
 - [ ] Inventar und erstes Playbook erstellen (Updates, Softwareinstallation)
 - [ ] Playbooks in Git versionieren, Ansible Vault einsetzen
-- [ ] Windows-Verwaltung über WinRM testen
 
 ## 4. Backup und Storage
 

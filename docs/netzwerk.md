@@ -15,7 +15,7 @@ OPNsense übernimmt Inter-VLAN-Routing, Stateful Filtering, NAT, DHCP, DNS für 
 | 40 | CLIENT | `10.10.40.0/24` | Endgeräte, internes WLAN |
 | 50 | IOT | `10.10.50.0/24` | Smart-Home-Geräte und TV, eingeschränkter Zugriff auf interne Netze |
 | 60 | GUEST | `10.10.60.0/24` | Gäste, nur Internet |
-| 70 | LAB | `10.10.70.0/24` | AD- und Linux-Testumgebung, vom Management getrennt |
+| 70 | LAB | `10.10.70.0/24` | Testumgebung, vom Management getrennt |
 | – | APMGMT | `10.10.11.0/24` | Management des Access Points |
 | – | WireGuard | `10.10.90.0/24` | VPN-Tunnelnetz (kein VLAN) |
 
