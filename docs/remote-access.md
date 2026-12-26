@@ -11,6 +11,7 @@ VPN-Clients erreichen nur die Dienste, die unterwegs gebraucht werden:
 | AdGuard Home | ✅ erlaubt |
 | Vaultwarden | ✅ erlaubt |
 | Home Assistant | ✅ erlaubt |
+| Immich | ✅ erlaubt |
 | Proxmox | ❌ gesperrt |
 | Managed Switch | ❌ gesperrt |
 | Access Point | ❌ gesperrt |

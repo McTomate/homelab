@@ -33,6 +33,7 @@ nav:
       - Windows-AD-Lab: projekte/windows-ad.md
       - Netzwerk- und Firewall-Hardening: projekte/hardening.md
       - Proxmox-Migration: projekte/proxmox-migration.md
+      - Fotoserver mit Immich: projekte/immich.md
   - Roadmap: roadmap.md
 
 # Zusätzliche Markdown-Funktionen (Hinweisboxen, Code-Hervorhebung, Checklisten)

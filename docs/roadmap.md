@@ -2,10 +2,10 @@
 
 ## 1. Medienserver
 
-Die Grundlage steht seit der [Proxmox-Migration](projekte/proxmox-migration.md): ein eigener Medienpool mit 920 GiB.
+[Immich](projekte/immich.md) läuft auf dem eigenen Medienpool mit täglichem, verschlüsseltem Backup.
 
-- [ ] Backup-Strategie für persönliche Mediendateien festlegen
-- [ ] Immich und Jellyfin installieren
+- [ ] Immich komplett in einer Testinstanz wiederherstellen
+- [ ] Jellyfin installieren
 
 ## 2. Lokale KI
 
@@ -36,6 +36,7 @@ Die Grundhärtung mit Suricata IDS ist umgesetzt. Offene Punkte stehen unter [N�
 - [ ] Konfigurationen von OPNsense, Switch und Access Point verschlüsselt sichern und Wiederherstellung testen
 - [ ] DHCP-Bereiche, Reservierungen und Switch-VLANs vollständig dokumentieren
 - [ ] Segmentierung erneut testen (u. a. Gästenetz)
+- [ ] Interne PKI und zentraler Reverse Proxy für internes HTTPS
 - [ ] Optional: Zenarmor, NetFlow, CrowdSec, Wazuh
 
 ## 6. Weitere Dienste

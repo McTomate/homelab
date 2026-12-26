@@ -49,6 +49,7 @@ Die Datenträger sind über ihre UUIDs in `/etc/fstab` eingebunden. systemd-Abh�
 
 mergerfs fasst Datenträger zusammen, bietet aber **keine Redundanz**. Die Backup-HDD steckt zudem im selben Gerät wie die Daten.
 
-- [ ] Eigene Backup-Strategie für persönliche Mediendateien, mit Kopie außerhalb des Hosts
-- [ ] Immich und Jellyfin installieren
+- [x] [Immich](immich.md) mit eigener Backup-Strategie für Mediendateien
+- [ ] Backup-Kopie außerhalb des Hosts
+- [ ] Jellyfin installieren
 - [ ] Datenträgergesundheit regelmäßig überwachen (SMART)

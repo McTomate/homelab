@@ -21,6 +21,7 @@ VMs und Container bekommen ihr VLAN direkt am virtuellen Netzwerkadapter. Den Au
 | OpenSpeedTest | LXC 101 | `10.10.20.50` | 20 |
 | Vaultwarden | LXC 103 | `10.10.20.70` | 20 |
 | Home Assistant | VM 200 (HAOS, 2 vCPU, 4 GiB) | `10.10.20.132` | 20 |
+| [Immich](projekte/immich.md) | VM 201 (Debian 13, 4 vCPU, 8 GiB) | `10.10.20.166` | 20 |
 
 ## Backup
 
@@ -28,11 +29,12 @@ Proxmox sichert alle Gäste automatisch mit `vzdump` auf die Backup-HDD:
 
 | Gäste | Zeitplan | Aufbewahrung |
 |---|---|---|
+| Immich | samstags, 01:00 Uhr | letzte 4 |
 | AdGuard Home, OpenSpeedTest, Uptime Kuma | sonntags, 01:00 Uhr | letzte 4 |
 | Home Assistant | sonntags, 02:00 Uhr | letzte 4 |
 | Vaultwarden | täglich, 03:00 Uhr | letzte 7, dazu Wochen- und Monatsstände |
 
-Die Wiederherstellung aller fünf Gäste ist seit der [Proxmox-Migration](projekte/proxmox-migration.md) erprobt.
+Fotos und Datenbank von Immich sichert zusätzlich täglich Restic, siehe [Backup im Immich-Projekt](projekte/immich.md#backup). Die Wiederherstellung ganzer Gäste ist seit der [Proxmox-Migration](projekte/proxmox-migration.md) erprobt.
 
 ## Monitoring
 

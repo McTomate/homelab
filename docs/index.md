@@ -2,7 +2,7 @@
 
 Virtualisierte, segmentierte Testumgebung nach dem Vorbild einer kleinen bis mittelständischen Unternehmens-IT. Sie dient dazu, Netzwerk- und Firewall-Konzepte, Linux- und Windows-Server sowie Automatisierung praktisch umzusetzen. Wo möglich, kommen kostenlose Lösungen und Community-Editionen zum Einsatz.
 
-**Stand:** 25.12.2026
+**Stand:** 26.12.2026
 
 ## Highlights
 
@@ -13,6 +13,7 @@ Virtualisierte, segmentierte Testumgebung nach dem Vorbild einer kleinen bis mit
 - **Active-Directory-Lab:** Domäne mit Dateiserver, AGDLP-Berechtigungen, Gruppenrichtlinien und Windows LAPS in einem isolierten VLAN
 - **Firewall-Hardening:** 2FA und SSH-Schlüssel für Admin-Zugänge, Suricata IDS, IP-Reputationslisten und eigene Alarmierung auf der Firewall
 - **Proxmox-Migration:** Umzug auf neue Hardware mit vollständiger Wiederherstellung aus geprüften Backups und neuem Speicherkonzept
+- **Eigener Fotoserver:** Immich mit Docker, verschlüsseltem Restic-Backup per eigenem Skript und Überwachung in Uptime Kuma
 
 ## Netzwerkplan
 
@@ -28,7 +29,7 @@ flowchart TB
 
     subgraph pve[Proxmox-Host]
         subgraph v20[VLAN 20 · SERVER]
-            svc[AdGuard Home<br>Uptime Kuma<br>Vaultwarden<br>OpenSpeedTest]
+            svc[AdGuard Home<br>Uptime Kuma<br>Vaultwarden<br>OpenSpeedTest<br>Immich]
             ha[Home Assistant]
         end
     end
@@ -46,8 +47,8 @@ flowchart TB
 
 | Bereich | Technologie |
 |---|---|
-| Virtualisierung | Proxmox VE 9.3 (KVM, LXC) |
-| Storage und Backup | LVM-Thin, mergerfs, vzdump |
+| Virtualisierung und Container | Proxmox VE 9.3 (KVM, LXC), Docker Compose |
+| Storage und Backup | LVM-Thin, mergerfs, VirtioFS, vzdump, Restic |
 | Firewall, Routing, DHCP, VPN | OPNsense mit dnsmasq und WireGuard |
 | Netzwerk | UGREEN Managed Switch, TP-Link Access Point |
 | DNS | AdGuard Home, Windows Server DNS |
@@ -56,7 +57,8 @@ flowchart TB
 | Monitoring | Uptime Kuma, Monit, dpinger |
 | Smart Home | Home Assistant, Matter |
 | Passwortverwaltung | Vaultwarden |
-| Automatisierung | Ansible (im Aufbau) |
+| Fotos und Videos | Immich |
+| Automatisierung | Bash, systemd-Timer, Ansible (im Aufbau) |
 
 ## Status
 
@@ -67,4 +69,5 @@ flowchart TB
 | Windows-AD-Lab | ✅ Grundkonfiguration abgeschlossen am 04.11.2026 |
 | Netzwerk- und Firewall-Hardening | ✅ Grundhärtung abgeschlossen am 14.12.2026 |
 | Proxmox-Migration und Storage | ✅ abgeschlossen am 25.12.2026 |
-| Medienserver, Ansible, lokale KI | 📋 geplant |
+| Fotoserver mit Immich | ✅ in Betrieb seit 26.12.2026 |
+| Jellyfin, Ansible, lokale KI | 📋 geplant |
