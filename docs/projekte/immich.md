@@ -37,6 +37,8 @@ flowchart LR
 
 **Schutz vor fehlendem Speicher:** Docker startet erst, wenn der Medienpool eingebunden ist. Sonst würde Immich neue Fotos unbemerkt auf die Systemplatte schreiben.
 
+[![Immich-Statistik: 2.748 Fotos und 207 Videos, zusammen 67 GiB](../bilder/immich-statistik.png)](../bilder/immich-statistik.png)
+
 ## Backup
 
 | Sicherung | Zeitplan | Aufbewahrung |
@@ -46,10 +48,20 @@ flowchart LR
 
 Ein eigenes Bash-Skript auf dem Proxmox-Host steuert den Ablauf, gestartet von einem systemd-Timer:
 
-1. Über den QEMU Guest Agent wird in der VM ein konsistenter Datenbank-Dump erstellt.
+1. Über den QEMU Guest Agent wird der Immich-Server kurz angehalten und ein konsistenter Datenbank-Dump erstellt.
 2. Restic sichert Dump, Konfiguration und Medien verschlüsselt auf die Backup-HDD und räumt alte Stände auf.
 3. Schlägt ein Schritt fehl, startet das Skript den Immich-Server trotzdem wieder.
 4. Das Ergebnis geht an Uptime Kuma. Bleibt die Meldung aus, gibt es ebenfalls Alarm.
+
+Erstes vollständiges Backup mit Restic:
+
+[![Restic-Ausgabe: 10.486 Dateien mit 69 GiB in 20:40 Minuten gesichert, darunter der angelegte Snapshot](../bilder/immich-restic.png)](../bilder/immich-restic.png)
+
+## Monitoring
+
+Uptime Kuma fragt jede Minute die Immich-API ab. Der Status des Backups läuft als eigener Monitor mit.
+
+[![Uptime Kuma mit den Monitoren für Immich und das Immich-Backup](../bilder/immich-monitoring.png)](../bilder/immich-monitoring.png)
 
 ## Tests
 
