@@ -34,6 +34,7 @@ nav:
       - Netzwerk- und Firewall-Hardening: projekte/hardening.md
       - Proxmox-Migration: projekte/proxmox-migration.md
       - Fotoserver mit Immich: projekte/immich.md
+      - Proton VPN mit Kill-Switch: projekte/protonvpn.md
   - Roadmap: roadmap.md
 
 # Zusätzliche Markdown-Funktionen (Hinweisboxen, Code-Hervorhebung, Checklisten)

@@ -52,4 +52,5 @@ Client → AdGuard Home (Filterung) → OPNsense/dnsmasq für lokale Namen (home
 ```
 
 - Andere DNS-Server sind per Firewall gesperrt, damit die Filterung nicht umgangen wird.
+- Der Admin-PC nutzt für externe Namen den DNS-Server von [Proton VPN](projekte/protonvpn.md).
 - DHCP läuft über dnsmasq auf OPNsense. Server und Management-Geräte haben feste Adressen oder Reservierungen.

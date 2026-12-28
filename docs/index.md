@@ -2,7 +2,7 @@
 
 Virtualisierte, segmentierte Testumgebung nach dem Vorbild einer kleinen bis mittelständischen Unternehmens-IT. Sie dient dazu, Netzwerk- und Firewall-Konzepte, Linux- und Windows-Server sowie Automatisierung praktisch umzusetzen. Wo möglich, kommen kostenlose Lösungen und Community-Editionen zum Einsatz.
 
-**Stand:** 26.12.2026
+**Stand:** 28.12.2026
 
 ## Highlights
 
@@ -14,6 +14,7 @@ Virtualisierte, segmentierte Testumgebung nach dem Vorbild einer kleinen bis mit
 - **Firewall-Hardening:** 2FA und SSH-Schlüssel für Admin-Zugänge, Suricata IDS, IP-Reputationslisten und eigene Alarmierung auf der Firewall
 - **Proxmox-Migration:** Umzug auf neue Hardware mit vollständiger Wiederherstellung aus geprüften Backups und neuem Speicherkonzept
 - **Eigener Fotoserver:** Immich mit Docker, verschlüsseltem Restic-Backup per eigenem Skript und Überwachung in Uptime Kuma
+- **VPN-Gateway mit Kill-Switch:** Policy-Routing über Proton VPN auf OPNsense, Umschaltung per PowerShell und Firewall-API
 
 ## Netzwerkplan
 
@@ -22,6 +23,7 @@ flowchart TB
     internet((Internet)) --- speedport[Speedport]
     speedport --- fw[OPNsense fw01<br>Routing · Firewall · DHCP · IDS]
     vpn([WireGuard-Clients<br>10.10.90.0/24]) -. VPN .-> fw
+    fw -. WireGuard .-> proton([Proton VPN<br>nur Admin-Desktop])
     fw ===|Trunk| sw[Managed Switch sw01]
     sw ---|VLAN 10| desk[Admin-Desktop]
     fw ===|VLAN 40/50/60| ap
@@ -58,7 +60,7 @@ flowchart TB
 | Smart Home | Home Assistant, Matter |
 | Passwortverwaltung | Vaultwarden |
 | Fotos und Videos | Immich |
-| Automatisierung | Bash, systemd-Timer, Ansible (im Aufbau) |
+| Automatisierung | Bash, PowerShell, OPNsense-API, systemd-Timer, Ansible (im Aufbau) |
 
 ## Status
 
@@ -70,4 +72,5 @@ flowchart TB
 | Netzwerk- und Firewall-Hardening | ✅ Grundhärtung abgeschlossen am 14.12.2026 |
 | Proxmox-Migration und Storage | ✅ abgeschlossen am 25.12.2026 |
 | Fotoserver mit Immich | ✅ in Betrieb seit 26.12.2026 |
+| Proton VPN mit Kill-Switch | ✅ abgeschlossen am 28.12.2026 |
 | Jellyfin, Ansible, lokale KI | 📋 geplant |
