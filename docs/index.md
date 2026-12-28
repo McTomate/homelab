@@ -15,6 +15,7 @@ Virtualisierte, segmentierte Testumgebung nach dem Vorbild einer kleinen bis mit
 - **Proxmox-Migration:** Umzug auf neue Hardware mit vollständiger Wiederherstellung aus geprüften Backups und neuem Speicherkonzept
 - **Eigener Fotoserver:** Immich mit Docker, verschlüsseltem Restic-Backup per eigenem Skript und Überwachung in Uptime Kuma
 - **VPN-Gateway mit Kill-Switch:** Policy-Routing über Proton VPN auf OPNsense, Umschaltung per PowerShell und Firewall-API
+- **Traffic Shaping:** Zusatzlatenz unter Upload-Last im LAN-Party-Netz von 60 ms auf nahezu 0 gesenkt, vorher und nachher gemessen
 
 ## Netzwerkplan
 
@@ -26,6 +27,7 @@ flowchart TB
     fw -. WireGuard .-> proton([Proton VPN<br>nur Admin-Desktop])
     fw ===|Trunk| sw[Managed Switch sw01]
     sw ---|VLAN 10| desk[Admin-Desktop]
+    fw ---|eigener Port| lan[LAN-Party-Netz<br>10.10.80.0/24]
     fw ===|VLAN 40/50/60| ap
     sw ===|Trunk| pve
 
@@ -73,4 +75,5 @@ flowchart TB
 | Proxmox-Migration und Storage | ✅ abgeschlossen am 25.12.2026 |
 | Fotoserver mit Immich | ✅ in Betrieb seit 26.12.2026 |
 | Proton VPN mit Kill-Switch | ✅ abgeschlossen am 28.12.2026 |
+| LAN-Party-Netz mit Traffic Shaping | 🔄 eingerichtet am 28.12.2026, Praxistest offen |
 | Jellyfin, Ansible, lokale KI | 📋 geplant |

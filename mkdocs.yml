@@ -35,6 +35,7 @@ nav:
       - Proxmox-Migration: projekte/proxmox-migration.md
       - Fotoserver mit Immich: projekte/immich.md
       - Proton VPN mit Kill-Switch: projekte/protonvpn.md
+      - LAN-Party-Netz mit Traffic Shaping: projekte/lanparty.md
   - Roadmap: roadmap.md
 
 # Zusätzliche Markdown-Funktionen (Hinweisboxen, Code-Hervorhebung, Checklisten)

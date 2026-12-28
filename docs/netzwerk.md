@@ -17,6 +17,7 @@ OPNsense übernimmt Inter-VLAN-Routing, Stateful Filtering, NAT, DHCP, DNS für 
 | 60 | GUEST | `10.10.60.0/24` | Gäste, nur Internet |
 | 70 | LAB | `10.10.70.0/24` | Testumgebung, vom Management getrennt |
 | – | APMGMT | `10.10.11.0/24` | Management des Access Points |
+| – | LANPARTY | `10.10.80.0/24` | [LAN-Party-Netz](projekte/lanparty.md) an eigenem Port, nur Internet |
 | – | WireGuard | `10.10.90.0/24` | VPN-Tunnelnetz (kein VLAN) |
 
 Gateway ist jeweils die `.1` auf OPNsense. Der Access Point hängt direkt an der OPNsense und stellt je ein WLAN für VLAN 40, 50 und 60 bereit. Über den Switch laufen deshalb nur VLAN 10, 20 und 70.

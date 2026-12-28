@@ -36,6 +36,7 @@ Die Grundh채rtung mit Suricata IDS ist umgesetzt. Offene Punkte stehen unter [N�
 - [ ] Konfigurationen von OPNsense, Switch und Access Point verschl체sselt sichern und Wiederherstellung testen
 - [ ] DHCP-Bereiche, Reservierungen und Switch-VLANs vollst채ndig dokumentieren
 - [ ] Segmentierung erneut testen (u. a. G채stenetz)
+- [ ] [LAN-Party-Netz](projekte/lanparty.md) mit f체nf PCs unter Last testen
 - [ ] Interne PKI und zentraler Reverse Proxy f체r internes HTTPS
 - [ ] Optional: Zenarmor, NetFlow, CrowdSec, Wazuh
 
